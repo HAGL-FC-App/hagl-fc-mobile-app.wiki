@@ -716,8 +716,6 @@ Các User Stories của App HAGL FC được xây dựng dựa trên nguyên t�
 
 ## 2.11. Critical User Flows
 
-*(Bạn có thể dán thêm ảnh chụp sơ đồ hoặc giữ nguyên khối code Mermaid bên dưới vì GitHub Wiki sẽ tự động vẽ khối code này thành sơ đồ trực quan ngay trên trang)*
-
 ```mermaid
 flowchart TD
     %% Định nghĩa các Style

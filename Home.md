@@ -1,0 +1,4 @@
+App HAGL FC là dự án phát triển ứng dụng di động dành riêng cho Câu lạc bộ bóng đá Hoàng Anh Gia Lai (HAGL) và cộng đồng người hâm mộ của câu lạc bộ. Ứng dụng hướng đến việc tập trung hóa thông tin chính thức về đội bóng, cung cấp dữ liệu trận đấu, giới thiệu đội hình và thành viên, đồng thời tạo kênh tiếp cận các sản phẩm mang thương hiệu HAGL.
+Thay vì để người hâm mộ phải theo dõi nhiều kênh riêng biệt để tìm kiếm từng loại thông tin, App HAGL FC định hướng xây dựng một nền tảng thống nhất, trong đó thông tin được quản lý và cung cấp bởi câu lạc bộ hoặc bộ phận được câu lạc bộ ủy quyền.
+Link organization: https://github.com/HAGL-FC-App
+Link project: https://github.com/orgs/HAGL-FC-App/projects/1

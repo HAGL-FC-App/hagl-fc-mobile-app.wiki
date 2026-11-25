@@ -136,7 +136,7 @@ flowchart TD
 ## 3.5. Usability Testing and Design Iteration
 
 Báo cáo chi tiết quá trình kiểm thử với 03 người tham gia ngoài nhóm (P1, P2, P3), bảng tổng hợp dữ liệu khảo sát và hình ảnh đối chiếu **Trước – Sau (Before – After)** được trình bày riêng tại trang Wiki:
-👉 **[Xem chi tiết báo cáo Usability Testing & Design Iteration](Điền-link-trang-Wiki-Usability-Testing-bạn-vừa-tạo)**
+👉 **[Xem chi tiết báo cáo Usability Testing & Design Iteration](https://github.com/HAGL-FC-App/hagl-fc-mobile-app/wiki/Usability-Testing-and-Design-Iteration)**
 
 **Tóm tắt kết quả chính:**
 * **Tỷ lệ hoàn thành tác vụ:** 100% (12/12 lượt); điểm dễ sử dụng trung bình **4.67/5.0**; 100% đánh giá cỡ chữ và độ tương phản rất rõ ràng.

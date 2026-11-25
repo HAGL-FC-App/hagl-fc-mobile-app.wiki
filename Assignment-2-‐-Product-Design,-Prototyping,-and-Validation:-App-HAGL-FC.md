@@ -4,7 +4,7 @@
 > * **Figma Design & Design System:** [HAGL-APP Figma File](https://www.figma.com/design/u4QLl9tOMi9ObSxjMcJ0ZH/HAGL-APP?node-id=0-1&p=f)
 > * **Figma Interactive Prototype:** [HAGL-APP Interactive Prototype](https://www.figma.com/proto/u4QLl9tOMi9ObSxjMcJ0ZH/HAGL-APP?node-id=0-1&t=xFl90p2Rb0uEZYqD-1)
 > * **Behance Case Study:** [Điền link Behance sau khi xuất bản]
-> * **Product Landing Page:** https://hagl-fc-app.github.io/hagl-fc-landing/
+> * **Product Landing Page:** [HAGL-APP Landing Page](https://hagl-fc-app.github.io/hagl-fc-landing/)
 > * **Báo cáo Kiểm thử Khả dụng:** [Usability Testing & Design Iteration](https://github.com/HAGL-FC-App/hagl-fc-mobile-app/wiki/Usability-Testing-and-Design-Iteration)
 
 ---

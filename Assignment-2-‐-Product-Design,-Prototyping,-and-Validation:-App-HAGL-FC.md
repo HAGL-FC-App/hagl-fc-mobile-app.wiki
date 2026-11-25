@@ -42,14 +42,82 @@ Phạm vi MVP của **Mobile App (dành cho CĐV)** được đồng bộ 100% v
 | **Luồng Chi tiết sản phẩm** | Chưa có bản thiết kế giao diện. | Cải tiến ghim cố định thanh **Thêm vào giỏ hàng / Mua ngay** ở cạnh dưới màn hình sau vòng Usability Testing. | Khắc phục trực tiếp điểm nghẽn khiến 2/3 người dùng lúng túng khi thực hiện Tác vụ 3 (Mua áo đấu). |
 
 ### 5. Cập nhật User Flows cốt lõi
-Các luồng người dùng cốt lõi (Core User Flows) được đồng bộ giữa tài liệu và Figma Interactive Prototype gồm:
-* **Flow 1 – Khám phá & Mua sắm tại HAGL Store:** Trang chủ / Tab *Cửa hàng* → Lọc/tìm sản phẩm → *Chi tiết sản phẩm* (chọn size) → *Thêm vào giỏ hàng* / *Mua ngay* → *Giỏ hàng* (kiểm tra chiết khấu 15% & Freeship) → *Xác nhận đơn hàng* → *Đặt hàng thành công* (hoặc rẽ nhánh *Thanh toán thất bại* → *Thanh toán lại* / *Đổi phương thức*).
-* **Flow 2 – Theo dõi Trận đấu & Sơ đồ chiến thuật:** Trang chủ / Tab *Trận đấu* → Lọc trạng thái (*Sắp diễn ra* / *Đã kết thúc*) → *Chi tiết trận đấu* (xem đếm ngược, đội hình 4-3-3, thống kê trận đấu) → Xử lý ngoại lệ nếu mất mạng (*Chế độ ngoại tuyến* → *Xem dữ liệu đệm* / *Thử kết nối lại*).
-* **Flow 3 – Tra cứu Đội tuyển & Hồ sơ cầu thủ:** Tab *Đội tuyển* → Tìm theo tên/số áo hoặc lọc vị trí → *Hồ sơ cầu thủ* (xem chỉ số V-League 2024/25, tiểu sử) → *Bình chọn MVP*.
-* **Flow 4 – Quản lý Tài khoản & Hồ sơ:** Tab *Tài khoản* → Xem Thẻ Hội viên & hoạt động → *Chỉnh sửa hồ sơ* (kiểm tra validation đầu vào) → *Lưu thay đổi*.
 
----
+Các luồng người dùng cốt lõi (Core User Flows) được đồng bộ giữa tài liệu và Figma Interactive Prototype trong một hệ thống điều hướng thống nhất:
 
+```mermaid
+flowchart TD
+    AppStart(["Mở App HAGL FC<br/>(Thanh điều hướng 5 Tab)"]) --> Nav{"Chọn phân hệ chức năng"}
+
+    Nav -- "Tab Cửa hàng" --> F1_Start
+    Nav -- "Tab Trận đấu / Trang chủ" --> F2_Start
+    Nav -- "Tab Đội tuyển" --> F3_Start
+    Nav -- "Tab Tài khoản" --> F4_Start
+
+    subgraph F1 ["Flow 1: Khám phá & Mua sắm tại HAGL Store"]
+        direction TB
+        F1_Start(["Mở danh sách sản phẩm"]) --> F1_Search{"Tìm kiếm / Lọc danh mục?"}
+        F1_Search -- "Có" --> F1_Filter["Nhập từ khóa / chọn danh mục"]
+        F1_Filter --> F1_Detail["Mở Chi tiết sản phẩm<br/>(Giá, ưu đãi -15%, mô tả)"]
+        F1_Search -- "Không" --> F1_Detail
+        F1_Detail --> F1_Size["Chọn size (S, M, L, XL)<br/>& bấm Thêm vào giỏ / Mua ngay"]
+        F1_Size --> F1_Cart["Mở Giỏ hàng"]
+        F1_Cart --> F1_Check{"Giỏ hàng có sản phẩm?"}
+        F1_Check -- "Trống" --> F1_Empty["Hiển thị Empty State<br/>(Giỏ hàng đang trống)"]
+        F1_Empty --> F1_Start
+        F1_Check -- "Có" --> F1_Discount["Tự động giảm 15% Hội viên<br/>& Freeship đơn từ 500k"]
+        F1_Discount --> F1_Checkout["Xác nhận đơn hàng<br/>(Địa chỉ & chọn COD / VietQR / MoMo)"]
+        F1_Checkout --> F1_Pay{"Kết quả giao dịch?"}
+        F1_Pay -- "Thành công" --> F1_Success(["Đặt hàng thành công<br/>(Hiển thị mã đơn hàng)"])
+        F1_Pay -- "Thất bại" --> F1_Fail["Thanh toán thất bại<br/>(Mã lỗi, chưa trừ tiền)"]
+        F1_Fail --> F1_Retry{"Thử lại giao dịch?"}
+        F1_Retry -- "Có" --> F1_Checkout
+        F1_Retry -- "Không" --> F1_EndFail(["Quay lại Giỏ hàng<br/>(Giữ ưu đãi 15 phút)"])
+    end
+
+    subgraph F2 ["Flow 2: Theo dõi Trận đấu & Sơ đồ chiến thuật"]
+        direction TB
+        F2_Start(["Xem danh sách trận đấu"]) --> F2_Filter["Lọc trạng thái<br/>(Tất cả / LIVE / Sắp diễn ra / Đã kết thúc)"]
+        F2_Filter --> F2_Select["Chọn một trận đấu cụ thể"]
+        F2_Select --> F2_Load["Hiển thị Skeleton Loading"]
+        F2_Load --> F2_Net{"Kết nối mạng ổn định?"}
+        F2_Net -- "Mất mạng / Lỗi" --> F2_Off["Chế độ ngoại tuyến (Offline)<br/>Cảnh báo mất kết nối"]
+        F2_Off --> F2_OffAct{"Hành động?"}
+        F2_OffAct -- "Thử lại" --> F2_Load
+        F2_OffAct -- "Xem bản lưu tạm" --> F2_Cache(["Xem dữ liệu bộ nhớ đệm (Cache)"])
+        F2_Net -- "Ổn định" --> F2_State{"Trạng thái trận đấu?"}
+        F2_State -- "Sắp diễn ra" --> F2_Pre["Xem đếm ngược, SVĐ Pleiku,<br/>phong độ & đội hình dự kiến 4-3-3"]
+        F2_Pre --> F2_Remind(["Bấm Đặt nhắc nhở trận đấu"])
+        F2_State -- "Đang đá / Đã kết thúc" --> F2_Post["Xem tỷ số, người ghi bàn,<br/>đội hình 4-3-3, dự bị & thống kê"]
+        F2_Post --> F2_MVP(["Bình chọn Cầu thủ xuất sắc nhất (MVP)"])
+    end
+
+    subgraph F3 ["Flow 3: Tra cứu Đội tuyển & Hồ sơ cầu thủ"]
+        direction TB
+        F3_Start(["Xem danh sách Đội tuyển"]) --> F3_Browse{"Tìm kiếm / Lọc vị trí?"}
+        F3_Browse -- "Có" --> F3_Filter["Tìm tên/số áo hoặc lọc vị trí<br/>(Thủ môn / Hậu vệ / Tiền vệ / Tiền đạo)"]
+        F3_Filter --> F3_Target{"Chọn đối tượng?"}
+        F3_Browse -- "Không" --> F3_Target
+        F3_Target -- "Ban huấn luyện" --> F3_Coach(["Xem hồ sơ HLV Vũ Tiến Thành & Trợ lý"])
+        F3_Target -- "Cầu thủ" --> F3_Prof["Mở Hồ sơ cầu thủ<br/>(Thống kê V-League 2024/25, tiểu sử)"]
+        F3_Prof --> F3_Act{"Tương tác trên hồ sơ?"}
+        F3_Act -- "Bình chọn MVP" --> F3_Vote(["Ghi nhận bình chọn MVP tuần"])
+        F3_Act -- "Theo dõi" --> F3_Follow(["Cập nhật trạng thái Đang theo dõi"])
+    end
+
+    subgraph F4 ["Flow 4: Quản lý Tài khoản & Hồ sơ cá nhân"]
+        direction TB
+        F4_Start(["Xem Thẻ Hội viên Vàng<br/>& Quản lý hoạt động"]) --> F4_Act{"Chọn chức năng?"}
+        F4_Act -- "Đơn hàng / Yêu thích / Nhắc lịch" --> F4_List(["Xem danh sách lịch sử tương ứng"])
+        F4_Act -- "Cài đặt ứng dụng" --> F4_Set(["Tùy chỉnh thông báo, ngôn ngữ, bảo mật"])
+        F4_Act -- "Chỉnh sửa hồ sơ" --> F4_Edit["Mở form Chỉnh sửa hồ sơ<br/>(Họ tên, SĐT, Email, Địa chỉ)"]
+        F4_Edit --> F4_Val{"Kiểm tra dữ liệu<br/>(Inline Validation)?"}
+        F4_Val -- "Không hợp lệ" --> F4_Err["Báo lỗi tại chỗ & khóa nút Lưu (Disabled)"]
+        F4_Err --> F4_Edit
+        F4_Val -- "Hợp lệ" --> F4_Save["Bấm Lưu thay đổi"]
+        F4_Save --> F4_Toast(["Hiển thị Toast cập nhật thành công"])
+    end
+```
 ## 3.2 & 3.3. Mobile UI/UX Design, Interaction States & Design System
 
 * **Thiết kế hướng thiết bị di động (Mobile-First):** Bố cục 1 cột tối ưu thao tác một tay với thanh điều hướng đáy 5 tab cố định, vùng chạm nút bấm lớn, ưu tiên hiển thị thông tin quan trọng phía trên màn hình (như tỷ số, giá bán, thanh mua hàng ghim cố định) và sử dụng dữ liệu thực tế mùa giải LPBank V.League 1 2024/25.
@@ -61,7 +129,7 @@ Các luồng người dùng cốt lõi (Core User Flows) được đồng bộ g
 ## 3.4. Interactive Prototype
 
 * **Link trải nghiệm trực tiếp:** [Figma Interactive Prototype - App HAGL FC](https://www.figma.com/proto/u4QLl9tOMi9ObSxjMcJ0ZH/HAGL-APP?node-id=0-1&t=xFl90p2Rb0uEZYqD-1)
-* **Phạm vi mô phỏng:** Bao phủ toàn bộ luồng điều hướng 5 tab chính, luồng xem chi tiết trận đấu, tra cứu cầu thủ, luồng mua sắm đầy đủ (từ danh mục → chi tiết sản phẩm → giỏ hàng → xác nhận đơn hàng → đặt hàng thành công) và các nhánh xử lý lỗi/ngoại lệ.
+* **Phạm vi mô phỏng:** Bao phủ toàn bộ luồng điều hướng 5 tab chính, luồng xem chi tiết trận đấu, tra cứu cầu thủ, luồng mua sắm đầy đủ (từ danh mục → chi tiết sản phẩm → giỏ hàng → xác nhận đơn hàng → đặt hàng thành công).
 
 ---
 

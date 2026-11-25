@@ -5,6 +5,10 @@
 > - **GitHub Repository:** *https://github.com/HAGL-FC-App/hagl-fc-mobile-app.git*
 > - **GitHub Project (Kanban Board):** *https://github.com/orgs/HAGL-FC-App/projects/1*
 > - **Research Evidence (Google Forms):** *https://docs.google.com/spreadsheets/d/1r8Taqau0bBY6cSnM0UTZ45iC8d7xlHIvWotZf5w5B6w/edit?usp=sharing*
+> **Tài liệu theo giai đoạn:**
+> * **Assignment 1:** Trang hiện tại (Product Discovery & Foundation)
+> * **Assignment 2:** [Product Design, Prototyping, and Validation](https://github.com/HAGL-FC-App/hagl-fc-mobile-app/wiki/Assignment-2-%E2%80%90-Product-Design,-Prototyping,-and-Validation:-App-HAGL-FC)
+> * **Usability Testing:** [Usability Testing & Design Iteration](https://github.com/HAGL-FC-App/hagl-fc-mobile-app/wiki/Usability-Testing-and-Design-Iteration)
 
 ---
 
